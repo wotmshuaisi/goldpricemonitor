@@ -2,7 +2,7 @@
   "name": "Gold Price Monitor",
   "description": "A Gnome extension helping you track gold and silver price in realtime. Providers: goldprice.org, goldapi.io, gold-api.com",
   "uuid": "Gold_Price_Monitor@wotmshuaisi_github",
-  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "url": "https://github.com/wotmshuaisi/goldpricemonitor",
   "settings-schema": "org.gnome.shell.extensions.gold-price-monitor"
 }
