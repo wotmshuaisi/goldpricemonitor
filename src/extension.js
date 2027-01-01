@@ -272,11 +272,12 @@ export default class GoldPriceIndicatorExtension extends Extension {
     this._indicator = new Indicator(this);
     this.addToPanel(this._settings.get_value("panel-position").unpack());
 
+    this._settingsChangedIds = [];
     ["weight-unit", "currency", "refresh-interval", "hide-unit", "hide-symbols", "panel-position", "api-provider", "api-key", "show-gold", "show-silver"].forEach((key) => {
-      this._settings.connect(`changed::${key}`, () => {
+      this._settingsChangedIds.push(this._settings.connect(`changed::${key}`, () => {
         this.disable();
         this.enable();
-      });
+      }));
     });
   }
 
@@ -284,6 +285,12 @@ export default class GoldPriceIndicatorExtension extends Extension {
     if (this._indicator) {
       this._indicator.destroy();
       this._indicator = null;
+    }
+    if (this._settingsChangedIds) {
+      for (const id of this._settingsChangedIds) {
+        this._settings.disconnect(id);
+      }
+      this._settingsChangedIds = null;
     }
     this._settings = null;
   }
